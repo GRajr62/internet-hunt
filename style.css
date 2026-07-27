@@ -1,0 +1,552 @@
+/* ============================= */
+/* Reset */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --bg: #0F172A;
+    --panel: rgba(30, 41, 59, .85);
+    --border: rgba(255,255,255,.08);
+
+    --blue: #3B82F6;
+    --green: #22C55E;
+    --yellow: #F59E0B;
+    --red: #EF4444;
+
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+
+}
+
+body{
+
+    font-family: "Segoe UI",Arial,sans-serif;
+
+    background:
+        radial-gradient(circle at top,#1E3A8A,#0F172A 70%);
+
+    color:var(--text);
+
+    min-height:100vh;
+
+    overflow:hidden;
+
+}
+
+/* ============================= */
+/* Screens */
+/* ============================= */
+
+.screen{
+
+    display:none;
+
+    width:100vw;
+
+    height:100vh;
+
+    padding:40px;
+
+}
+
+.screen.active{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* ============================= */
+/* Welcome */
+/* ============================= */
+
+.welcome-box{
+
+    width:min(700px,90%);
+
+    text-align:center;
+
+}
+
+.welcome-box h1{
+
+    font-size:4rem;
+
+    margin-bottom:20px;
+
+}
+
+.tagline{
+
+    color:var(--muted);
+
+    font-size:1.3rem;
+
+}
+
+.rounds{
+
+    margin:60px 0;
+
+    display:grid;
+
+    gap:18px;
+
+}
+
+.round-item{
+
+    background:var(--panel);
+
+    border:1px solid var(--border);
+
+    padding:20px;
+
+    border-radius:14px;
+
+    font-size:1.4rem;
+
+    backdrop-filter:blur(10px);
+
+}
+
+/* ============================= */
+/* Buttons */
+/* ============================= */
+
+button{
+
+    border:none;
+
+    cursor:pointer;
+
+    background:var(--blue);
+
+    color:white;
+
+    padding:15px 28px;
+
+    border-radius:12px;
+
+    font-size:1rem;
+
+    transition:.25s;
+
+}
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:0 10px 25px rgba(59,130,246,.35);
+
+}
+
+/* ============================= */
+/* Round Screen */
+/* ============================= */
+
+.round-box{
+
+    text-align:center;
+
+}
+
+#roundNumber{
+
+    color:var(--yellow);
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+
+}
+
+#roundTitle{
+
+    font-size:4rem;
+
+    margin-bottom:15px;
+
+}
+
+#roundDescription{
+
+    color:var(--muted);
+
+    font-size:1.2rem;
+
+    margin-bottom:45px;
+
+}
+
+/* ============================= */
+/* Quiz */
+/* ============================= */
+
+#quiz-screen{
+
+    flex-direction:column;
+
+}
+
+header{
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:20px;
+
+}
+
+header h1{
+
+    font-size:2.3rem;
+
+}
+
+header p{
+
+    color:var(--muted);
+
+    margin-top:6px;
+
+}
+
+.header-right{
+
+    display:flex;
+
+    gap:15px;
+
+}
+
+.header-right span{
+
+    background:var(--panel);
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+}
+
+/* ============================= */
+/* Progress */
+/* ============================= */
+
+.progress{
+
+    width:100%;
+
+    height:10px;
+
+    background:#1E293B;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    margin-bottom:30px;
+
+}
+
+#progressBar{
+
+    width:0;
+
+    height:100%;
+
+    background:linear-gradient(90deg,#3B82F6,#22C55E);
+
+    transition:.4s;
+
+}
+
+/* ============================= */
+/* Card */
+/* ============================= */
+
+.card{
+
+    width:100%;
+
+    flex:1;
+
+    background:var(--panel);
+
+    border:1px solid var(--border);
+
+    border-radius:22px;
+
+    padding:50px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    text-align:center;
+
+    backdrop-filter:blur(18px);
+
+}
+
+#question{
+
+    font-size:2.8rem;
+
+    line-height:1.4;
+
+}
+
+#questionImage{
+
+    display:none;
+
+    max-width:500px;
+
+    max-height:300px;
+
+    margin-top:35px;
+
+    border-radius:18px;
+
+}
+
+#answer{
+
+    margin-top:35px;
+
+    color:var(--green);
+
+    font-size:2rem;
+
+    font-weight:bold;
+
+}
+
+.hidden{
+
+    display:none;
+
+}
+
+/* ============================= */
+/* Timer */
+/* ============================= */
+
+.timer-area{
+
+    margin:35px 0;
+
+    position:relative;
+
+    width:180px;
+
+    height:180px;
+
+}
+
+.timer-area svg{
+
+    transform:rotate(-90deg);
+
+}
+
+.track{
+
+    fill:none;
+
+    stroke:#334155;
+
+    stroke-width:10;
+
+}
+
+.progress-circle{
+
+    fill:none;
+
+    stroke:var(--blue);
+
+    stroke-width:10;
+
+    stroke-linecap:round;
+
+    stroke-dasharray:490;
+
+    stroke-dashoffset:0;
+
+    transition:.8s linear;
+
+}
+
+#timerText{
+
+    position:absolute;
+
+    inset:0;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:3rem;
+
+    font-weight:bold;
+
+}
+
+/* ============================= */
+/* Controls */
+/* ============================= */
+
+.controls{
+
+    display:flex;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+}
+
+.controls button{
+
+    min-width:150px;
+
+}
+
+.shortcutBar{
+
+    margin-top:25px;
+
+    color:var(--muted);
+
+    font-size:.9rem;
+
+}
+
+/* ============================= */
+/* Finish */
+/* ============================= */
+
+.finish-box{
+
+    text-align:center;
+
+}
+
+.finish-box h1{
+
+    font-size:5rem;
+
+}
+
+.finish-box h2{
+
+    margin:20px 0;
+
+    font-size:3rem;
+
+}
+
+.finish-box p{
+
+    color:var(--muted);
+
+    margin-bottom:40px;
+
+}
+
+/* ============================= */
+/* Animations */
+/* ============================= */
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+        transform:translateY(15px);
+
+    }
+
+    to{
+
+        opacity:1;
+        transform:translateY(0);
+
+    }
+
+}
+
+.screen.active{
+
+    animation:fade .45s ease;
+
+}
+
+/* ============================= */
+/* Responsive */
+/* ============================= */
+
+@media(max-width:900px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:20px;
+
+        text-align:center;
+
+    }
+
+    #question{
+
+        font-size:2rem;
+
+    }
+
+    .controls{
+
+        flex-direction:column;
+
+    }
+
+    .controls button{
+
+        width:100%;
+
+    }
+
+}
+
+button:disabled
+{
+    opacity: 0.45;
+    cursor: not-allowed;
+}

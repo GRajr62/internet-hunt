@@ -1,2 +1,1 @@
-# internet-hunt
-Repository for Fun session website for shopalyst
+Starter project. Expand questions.js with remaining rounds.

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width,initial-scale=1'>
+    <title>Internet Hunt</title>
+    <link rel='stylesheet' href='style.css'>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div id="welcome-screen">
+
+            <h1 class="main-title">
+                🌐 INTERNET HUNT
+            </h1>
+
+            <p class="subtitle">
+                Friday Fun Session
+            </p>
+
+            <div class="round-list">
+
+                <div>🔥 Search Sprint</div>
+                <div>🎨 Logo Challenge</div>
+                <div>🇮🇳 India Detective</div>
+                <div>😂 Chaos Round</div>
+
+            </div>
+
+            <button id="start-btn">
+                START QUIZ
+            </button>
+
+        </div>
+
+
+        <div id="quiz-screen" class="hidden">
+
+            <header class="header">
+
+                <h1>🌐 INTERNET HUNT</h1>
+
+                <p>Friday Fun Session</p>
+
+            </header>
+
+            <div class="top-bar">
+
+                <h2 id="round"></h2>
+
+                <div id="count"></div>
+
+            </div>
+
+            <div class="question-card">
+
+                <div id="question"></div>
+
+                <div id="answer" class="hidden"></div>
+
+            </div>
+
+            <div class="timer-wrapper">
+
+                <div id="timer">
+
+                    30
+
+                </div>
+
+            </div>
+
+            <div class="controls">
+
+                <button onclick="prevQ()">⬅ Previous</button>
+
+                <button onclick="startTimer()">⏱ Timer</button>
+
+                <button onclick="reveal()">👁 Reveal</button>
+
+                <button onclick="nextQ()">Next ➜</button>
+
+            </div>
+            <div class="progress">
+
+                <div id="progress-fill"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

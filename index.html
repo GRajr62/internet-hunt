@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>🌐 Internet Hunt</title>
+
+    <link rel="stylesheet"
+        href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================= -->
+    <!-- Welcome Screen -->
+    <!-- ========================= -->
+
+    <section id="welcome-screen" class="screen active">
+
+        <div class="welcome-box">
+
+            <h1>
+                🌐 INTERNET HUNT
+            </h1>
+
+            <p class="tagline">
+                Friday Fun Session
+            </p>
+
+            <div class="rounds">
+
+                <div class="round-item">
+                    🔥 Search Sprint
+                </div>
+
+                <div class="round-item">
+                    🎨 Logo Challenge
+                </div>
+
+                <div class="round-item">
+                    🇮🇳 India Detective
+                </div>
+
+                <div class="round-item">
+                    😂 Chaos Round
+                </div>
+
+            </div>
+
+            <button id="startBtn">
+                START QUIZ
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Round Intro -->
+    <!-- ========================= -->
+
+    <section id="round-screen" class="screen">
+
+        <div class="round-box">
+
+            <div id="roundNumber">
+                ROUND 1
+            </div>
+
+            <h2 id="roundTitle">
+                Search Sprint
+            </h2>
+
+            <p id="roundDescription">
+                5 Questions • 30 Seconds Each
+            </p>
+
+            <button id="beginRoundBtn">
+                BEGIN ROUND
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Quiz Screen -->
+    <!-- ========================= -->
+
+    <section id="quiz-screen" class="screen">
+
+        <header>
+
+            <div>
+
+                <h1>
+                    🌐 INTERNET HUNT
+                </h1>
+
+                <p>
+                    Friday Fun Session
+                </p>
+
+            </div>
+
+            <div class="header-right">
+
+                <span id="roundBadge">
+                    ROUND 1
+                </span>
+
+                <span id="questionCount">
+                    Q 1 / 5
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Progress -->
+
+        <div class="progress">
+
+            <div id="progressBar"></div>
+
+        </div>
+
+        <!-- Card -->
+
+        <div class="card">
+
+            <div id="questionContainer">
+
+                <h2 id="question">
+                    Question goes here
+                </h2>
+
+                <img id="questionImage"
+                    src=""
+                    alt="Question Image">
+
+            </div>
+
+            <div id="answer"
+                class="hidden">
+            </div>
+
+        </div>
+
+        <!-- Timer -->
+
+        <div class="timer-area">
+
+            <svg
+                width="180"
+                height="180">
+
+                <circle
+                    cx="90"
+                    cy="90"
+                    r="78"
+                    class="track">
+                </circle>
+
+                <circle
+                    cx="90"
+                    cy="90"
+                    r="78"
+                    class="progress-circle"
+                    id="timerCircle">
+                </circle>
+
+            </svg>
+
+            <div id="timerText">
+
+                30
+
+            </div>
+
+        </div>
+
+        <!-- Controls -->
+
+        <div class="controls">
+
+            <button id="prevBtn">
+                ◀ Previous
+            </button>
+
+            <button id="timerBtn">
+                ⏱ Start Timer
+            </button>
+
+            <button id="nextBtn">
+                Next ▶
+            </button>
+
+        </div>
+
+        <!-- Shortcuts -->
+
+        <div class="shortcutBar">
+
+            ← Previous
+
+            |
+
+            →
+
+            Next
+
+            |
+
+            Space
+
+            Reveal
+
+            |
+
+            T
+
+            Timer
+
+            |
+
+            F
+
+            Fullscreen
+
+        </div>
+
+    </section>
+
+    <!-- ========================= -->
+    <!-- Finish -->
+    <!-- ========================= -->
+
+    <section id="finish-screen" class="screen">
+
+        <div class="finish-box">
+
+            <h1>
+
+                🎉
+
+            </h1>
+
+            <h2>
+
+                Internet Hunt Complete!
+
+            </h2>
+
+            <p>
+
+                Thank you everyone!
+
+            </p>
+
+            <button id="restartBtn">
+
+                Play Again
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

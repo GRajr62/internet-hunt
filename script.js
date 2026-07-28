@@ -25,6 +25,8 @@ const ui = {
     question: document.getElementById("question"),
     answer: document.getElementById("answer"),
     image: document.getElementById("questionImage"),
+    chaosImage: document.getElementById("chaosImage"),
+    chaosImageContainer: document.getElementById("chaosImageContainer"),
 
     roundBadge: document.getElementById("roundBadge"),
     questionCount: document.getElementById("questionCount"),
@@ -42,7 +44,9 @@ const ui = {
 
     timerButton: document.getElementById("timerBtn"),
 
-    restartButton: document.getElementById("restartBtn")
+    restartButton: document.getElementById("restartBtn"),
+    revealContainer: document.getElementById("revealContainer")
+
 };
 
 
@@ -98,8 +102,7 @@ window.addEventListener(
     initialiseQuiz
 );
 
-function initialiseQuiz()
-{
+function initialiseQuiz() {
     calculateQuestionCount();
 
     bindEvents();
@@ -114,8 +117,7 @@ function initialiseQuiz()
    EVENT BINDINGS
 ========================================================== */
 
-function bindEvents()
-{
+function bindEvents() {
 
     ui.startButton.addEventListener(
         "click",
@@ -159,8 +161,7 @@ function bindEvents()
    SCREEN MANAGER
 ========================================================== */
 
-function showScreen(screenName)
-{
+function showScreen(screenName) {
 
     Object.values(screens).forEach(screen =>
         screen.classList.remove("active")
@@ -175,25 +176,21 @@ function showScreen(screenName)
    QUIZ HELPERS
 ========================================================== */
 
-function calculateQuestionCount()
-{
+function calculateQuestionCount() {
 
     totalQuestions = 0;
 
-    quiz.forEach(round =>
-    {
+    quiz.forEach(round => {
         totalQuestions += round.questions.length;
     });
 
 }
 
-function getCurrentRound()
-{
+function getCurrentRound() {
     return quiz[currentRound];
 }
 
-function getCurrentQuestion()
-{
+function getCurrentQuestion() {
     return getCurrentRound().questions[currentQuestion];
 }
 
@@ -202,8 +199,7 @@ function getCurrentQuestion()
    ROUND INTRO
 ========================================================== */
 
-function showCurrentRoundIntro()
-{
+function showCurrentRoundIntro() {
 
     stopTimer();
 
@@ -226,8 +222,7 @@ function showCurrentRoundIntro()
    BEGIN ROUND
 ========================================================== */
 
-function beginCurrentRound()
-{
+function beginCurrentRound() {
     currentQuestion = 0;
 
     loadQuestion();
@@ -240,8 +235,7 @@ function beginCurrentRound()
    LOAD QUESTION
 ========================================================== */
 
-function loadQuestion()
-{
+function loadQuestion() {
     stopTimer();
 
     const round = getCurrentRound();
@@ -257,20 +251,30 @@ function loadQuestion()
     ui.question.innerHTML = question.question;
 
     ui.answer.innerHTML = question.answer;
+    ui.revealContainer.classList.add("hidden");
 
     ui.answer.classList.add("hidden");
 
     ui.nextButton.textContent = "Reveal Answer";
 
-    if (question.type === "image" && question.image)
-    {
+    // Hide logo by default
+    ui.image.style.display = "none";
+    ui.image.removeAttribute("src");
+
+    ui.chaosImageContainer.classList.add("hidden");
+    ui.chaosImage.removeAttribute("src");
+
+
+    // Chaos question with always-visible image
+    if (question.type === "chaos-image") {
+        ui.chaosImage.src = question.image;
+        ui.chaosImageContainer.classList.remove("hidden");
+    }
+
+    // Only prepare logo for Round 2 (Logo Challenge)
+    if (currentRound === 1 && question.image) {
         ui.image.src = question.image;
         ui.image.style.display = "block";
-    }
-    else
-    {
-        ui.image.removeAttribute("src");
-        ui.image.style.display = "none";
     }
 
     updateProgressBar();
@@ -281,8 +285,7 @@ function loadQuestion()
 
     resetTimer(round.time || 30);
 
-    if (SETTINGS.AUTO_START_TIMER)
-    {
+    if (SETTINGS.AUTO_START_TIMER) {
         startTimer();
     }
 }
@@ -292,29 +295,32 @@ function loadQuestion()
    REVEAL ANSWER
 ========================================================== */
 
-function revealAnswer()
-{
+function revealAnswer() {
     if (revealState)
         return;
 
     stopTimer();
 
     revealState = true;
-
+    // Show the answer for every round
     ui.answer.classList.remove("hidden");
 
-    ui.answer.classList.remove("fade");
+    // Show logo only during Logo Challenge (Round 2)
+    if (currentRound === 1) {
+        ui.revealContainer.classList.remove("hidden");
 
-    void ui.answer.offsetWidth;
+        ui.revealContainer.classList.remove("pop");
 
-    ui.answer.classList.add("fade");
+        void ui.revealContainer.offsetWidth;
+
+        ui.revealContainer.classList.add("pop");
+    }
 
     ui.nextButton.textContent = "Next →";
 
     answeredQuestions++;
 
-    if (SETTINGS.ENABLE_SOUNDS)
-    {
+    if (SETTINGS.ENABLE_SOUNDS) {
         playSound("reveal");
     }
 }
@@ -324,8 +330,7 @@ function revealAnswer()
    NEXT QUESTION
 ========================================================== */
 
-function nextQuestion()
-{
+function nextQuestion() {
     /*
         Smart Button
 
@@ -338,8 +343,7 @@ function nextQuestion()
        Next Question
     */
 
-    if (!revealState)
-    {
+    if (!revealState) {
         revealAnswer();
         return;
     }
@@ -348,12 +352,10 @@ function nextQuestion()
 
     currentQuestion++;
 
-    if (currentQuestion >= round.questions.length)
-    {
+    if (currentQuestion >= round.questions.length) {
         currentRound++;
 
-        if (currentRound >= quiz.length)
-        {
+        if (currentRound >= quiz.length) {
             finishQuiz();
             return;
         }
@@ -373,12 +375,10 @@ function nextQuestion()
    PREVIOUS QUESTION
 ========================================================== */
 
-function previousQuestion()
-{
+function previousQuestion() {
     stopTimer();
 
-    if (currentQuestion > 0)
-    {
+    if (currentQuestion > 0) {
         currentQuestion--;
 
         loadQuestion();
@@ -386,8 +386,7 @@ function previousQuestion()
         return;
     }
 
-    if (currentRound > 0)
-    {
+    if (currentRound > 0) {
         currentRound--;
 
         currentQuestion =
@@ -402,8 +401,7 @@ function previousQuestion()
    FINISH QUIZ
 ========================================================== */
 
-function finishQuiz()
-{
+function finishQuiz() {
     stopTimer();
 
     showScreen("finish");
@@ -411,19 +409,16 @@ function finishQuiz()
     const total =
         document.getElementById("finalTotal");
 
-    if (total)
-    {
+    if (total) {
         total.textContent =
             `${answeredQuestions} Answers Revealed`;
     }
 
-    if (SETTINGS.SHOW_CONFETTI)
-    {
+    if (SETTINGS.SHOW_CONFETTI) {
         launchConfetti();
     }
 
-    if (SETTINGS.ENABLE_SOUNDS)
-    {
+    if (SETTINGS.ENABLE_SOUNDS) {
         playSound("finish");
     }
 }
@@ -433,8 +428,7 @@ function finishQuiz()
    RESTART QUIZ
 ========================================================== */
 
-function restartQuiz()
-{
+function restartQuiz() {
     stopTimer();
 
     currentRound = 0;
@@ -453,8 +447,7 @@ function restartQuiz()
    TIMER ENGINE
 ========================================================== */
 
-function resetTimer(seconds = 30)
-{
+function resetTimer(seconds = 30) {
     stopTimer();
 
     secondsLeft = seconds;
@@ -476,18 +469,15 @@ function resetTimer(seconds = 30)
    START TIMER
 ========================================================== */
 
-function startTimer()
-{
+function startTimer() {
     stopTimer();
 
     const totalTime = secondsLeft;
 
-    timer = setInterval(() =>
-    {
+    timer = setInterval(() => {
         secondsLeft--;
 
-        if (secondsLeft < 0)
-        {
+        if (secondsLeft < 0) {
             secondsLeft = 0;
         }
 
@@ -497,16 +487,14 @@ function startTimer()
 
         setTimerColor();
 
-        if (secondsLeft === 0)
-        {
+        if (secondsLeft === 0) {
             stopTimer();
 
             ui.timerText.textContent = "⏰";
 
             flashTimer();
 
-            if (SETTINGS.AUTO_REVEAL)
-            {
+            if (SETTINGS.AUTO_REVEAL) {
                 revealAnswer();
             }
         }
@@ -519,10 +507,8 @@ function startTimer()
    STOP TIMER
 ========================================================== */
 
-function stopTimer()
-{
-    if (timer !== null)
-    {
+function stopTimer() {
+    if (timer !== null) {
         clearInterval(timer);
 
         timer = null;
@@ -534,8 +520,7 @@ function stopTimer()
    RESTART TIMER
 ========================================================== */
 
-function restartTimer()
-{
+function restartTimer() {
     const round = getCurrentRound();
 
     resetTimer(round.time || 30);
@@ -548,8 +533,7 @@ function restartTimer()
    TIMER CIRCLE
 ========================================================== */
 
-function updateTimerCircle()
-{
+function updateTimerCircle() {
     const round = getCurrentRound();
 
     const total =
@@ -571,16 +555,12 @@ function updateTimerCircle()
    TIMER COLOUR
 ========================================================== */
 
-function setTimerColor()
-{
+function setTimerColor() {
     let colour = "#22c55e";
 
-    if (secondsLeft <= 10)
-    {
+    if (secondsLeft <= 10) {
         colour = "#ef4444";
-    }
-    else if (secondsLeft <= 20)
-    {
+    } else if (secondsLeft <= 20) {
         colour = "#facc15";
     }
 
@@ -592,16 +572,14 @@ function setTimerColor()
    TIMER FINISHED ANIMATION
 ========================================================== */
 
-function flashTimer()
-{
+function flashTimer() {
     ui.timerCircle.classList.remove("pulse");
 
     void ui.timerCircle.offsetWidth;
 
     ui.timerCircle.classList.add("pulse");
 
-    setTimeout(() =>
-    {
+    setTimeout(() => {
         ui.timerCircle.classList.remove("pulse");
     }, 1000);
 }
@@ -611,12 +589,10 @@ function flashTimer()
    PROGRESS BAR
 ========================================================== */
 
-function updateProgressBar()
-{
+function updateProgressBar() {
     let completed = 0;
 
-    for (let i = 0; i < currentRound; i++)
-    {
+    for (let i = 0; i < currentRound; i++) {
         completed += quiz[i].questions.length;
     }
 
@@ -633,8 +609,7 @@ function updateProgressBar()
    KEYBOARD SHORTCUTS
 ========================================================== */
 
-function keyboardShortcuts(e)
-{
+function keyboardShortcuts(e) {
     // Ignore shortcuts while typing
     const tag = document.activeElement?.tagName;
 
@@ -642,13 +617,11 @@ function keyboardShortcuts(e)
         tag === "INPUT" ||
         tag === "TEXTAREA" ||
         document.activeElement?.isContentEditable
-    )
-    {
+    ) {
         return;
     }
 
-    switch (e.key)
-    {
+    switch (e.key) {
         case "ArrowRight":
         case "Enter":
             e.preventDefault();
@@ -663,12 +636,9 @@ function keyboardShortcuts(e)
         case " ":
             e.preventDefault();
 
-            if (revealState)
-            {
+            if (revealState) {
                 nextQuestion();
-            }
-            else
-            {
+            } else {
                 revealAnswer();
             }
 
@@ -700,21 +670,14 @@ function keyboardShortcuts(e)
    FULLSCREEN
 ========================================================== */
 
-async function toggleFullscreen()
-{
-    try
-    {
-        if (!document.fullscreenElement)
-        {
+async function toggleFullscreen() {
+    try {
+        if (!document.fullscreenElement) {
             await document.documentElement.requestFullscreen();
-        }
-        else
-        {
+        } else {
             await document.exitFullscreen();
         }
-    }
-    catch (err)
-    {
+    } catch (err) {
         console.warn("Fullscreen failed.", err);
     }
 }
@@ -724,8 +687,7 @@ async function toggleFullscreen()
    QUESTION ANIMATION
 ========================================================== */
 
-function animateQuestion()
-{
+function animateQuestion() {
     const card =
         document.querySelector(".question-card");
 
@@ -744,17 +706,13 @@ function animateQuestion()
    IMAGE PRELOADER
 ========================================================== */
 
-function preloadImages()
-{
-    quiz.forEach(round =>
-    {
-        round.questions.forEach(question =>
-        {
-            if (
-                question.type === "image" &&
-                question.image
-            )
-            {
+function preloadImages() {
+    quiz.forEach(round => {
+        round.questions.forEach(question => {
+            if (question.image) {
+                const img = new Image();
+                img.src = question.image;
+            } {
                 const img = new Image();
                 img.src = question.image;
             }
@@ -767,15 +725,13 @@ function preloadImages()
    SOUND EFFECTS
 ========================================================== */
 
-const sounds =
-{
+const sounds = {
     reveal: document.getElementById("soundReveal"),
     finish: document.getElementById("soundFinish"),
     timer: document.getElementById("soundTimer")
 };
 
-function playSound(name)
-{
+function playSound(name) {
     if (!SETTINGS.ENABLE_SOUNDS)
         return;
 
@@ -796,8 +752,7 @@ function playSound(name)
    PRESENTER MESSAGE
 ========================================================== */
 
-function presenterMessage(text)
-{
+function presenterMessage(text) {
     const box =
         document.getElementById("presenterMessage");
 
@@ -810,8 +765,7 @@ function presenterMessage(text)
 
     clearTimeout(box.timer);
 
-    box.timer = setTimeout(() =>
-    {
+    box.timer = setTimeout(() => {
         box.classList.remove("show");
     }, 2500);
 }
@@ -821,8 +775,7 @@ function presenterMessage(text)
    HOST NOTES
 ========================================================== */
 
-function showHostNote()
-{
+function showHostNote() {
     const question =
         getCurrentQuestion();
 
@@ -837,10 +790,8 @@ function showHostNote()
    IMAGE ZOOM
 ========================================================== */
 
-if (ui.image)
-{
-    ui.image.addEventListener("click", () =>
-    {
+if (ui.image) {
+    ui.image.addEventListener("click", () => {
         if (ui.image.style.display === "none")
             return;
 
@@ -856,8 +807,7 @@ if (ui.image)
 
         overlay.appendChild(img);
 
-        overlay.addEventListener("click", () =>
-        {
+        overlay.addEventListener("click", () => {
             overlay.remove();
         });
 
@@ -870,8 +820,7 @@ if (ui.image)
    CONFETTI
 ========================================================== */
 
-function launchConfetti()
-{
+function launchConfetti() {
     const canvas =
         document.getElementById("confetti");
 
@@ -886,8 +835,7 @@ function launchConfetti()
 
     const particles = [];
 
-    for (let i = 0; i < 180; i++)
-    {
+    for (let i = 0; i < 180; i++) {
         particles.push({
             x: Math.random() * canvas.width,
             y: -Math.random() * canvas.height,
@@ -900,8 +848,7 @@ function launchConfetti()
 
     let frame = 0;
 
-    function animate()
-    {
+    function animate() {
         frame++;
 
         ctx.clearRect(
@@ -911,8 +858,7 @@ function launchConfetti()
             canvas.height
         );
 
-        particles.forEach(p =>
-        {
+        particles.forEach(p => {
             p.x += p.dx;
             p.y += p.dy;
 
@@ -928,12 +874,9 @@ function launchConfetti()
             ctx.fill();
         });
 
-        if (frame < 240)
-        {
+        if (frame < 240) {
             requestAnimationFrame(animate);
-        }
-        else
-        {
+        } else {
             ctx.clearRect(
                 0,
                 0,
@@ -951,8 +894,7 @@ function launchConfetti()
    QUIZ STATISTICS
 ========================================================== */
 
-function getQuizStats()
-{
+function getQuizStats() {
     return {
         round: currentRound + 1,
         question: currentQuestion + 1,
@@ -968,8 +910,7 @@ function getQuizStats()
 
 window.addEventListener("beforeunload", stopTimer);
 
-window.addEventListener("resize", () =>
-{
+window.addEventListener("resize", () => {
     updateProgressBar();
 });
 

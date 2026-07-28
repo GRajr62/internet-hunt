@@ -5,13 +5,11 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>🌐 Internet Hunt</title>
+    <title>FRIYAY QUIZDAY</title>
 
-    <link rel="stylesheet"
-        href="style.css">
+    <link rel="stylesheet" href="style.css">
 
 </head>
 
@@ -25,8 +23,8 @@
 
         <div class="welcome-box">
 
-            <h1>
-                🌐 INTERNET HUNT
+            <h1 class="game-title">
+                ✨ FRIYAY QUIZDAY ✨
             </h1>
 
             <p class="tagline">
@@ -100,7 +98,7 @@
             <div>
 
                 <h1>
-                    🌐 INTERNET HUNT
+                    ✨ FRIYAY QUIZDAY ✨
                 </h1>
 
                 <p>
@@ -141,15 +139,17 @@
                     Question goes here
                 </h2>
 
-                <img id="questionImage"
-                    src=""
-                    alt="Question Image">
-
             </div>
 
-            <div id="answer"
-                class="hidden">
+            <div id="chaosImageContainer" class="hidden">
+                <img id="chaosImage" class="question-image" alt="Chaos">
             </div>
+
+            <div id="revealContainer" class="hidden">
+                <img id="questionImage" class="question-image" alt="Question">
+            </div>
+
+            <div id="answer" class="answer hidden"></div>
 
         </div>
 
@@ -157,23 +157,12 @@
 
         <div class="timer-area">
 
-            <svg
-                width="180"
-                height="180">
+            <svg width="180" height="180">
 
-                <circle
-                    cx="90"
-                    cy="90"
-                    r="78"
-                    class="track">
+                <circle cx="90" cy="90" r="78" class="track">
                 </circle>
 
-                <circle
-                    cx="90"
-                    cy="90"
-                    r="78"
-                    class="progress-circle"
-                    id="timerCircle">
+                <circle cx="90" cy="90" r="78" class="progress-circle" id="timerCircle">
                 </circle>
 
             </svg>
@@ -254,7 +243,7 @@
 
             <h2>
 
-                Internet Hunt Complete!
+                🎉 FRIYAY QUIZDAY Complete! 🎉
 
             </h2>
 

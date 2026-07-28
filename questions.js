@@ -1,301 +1,228 @@
 const quiz = [
 
-/* ==========================================================
-   ROUND 1
-========================================================== */
+    /* ==========================================================
+       ROUND 1
+    ========================================================== */
 
-{
-    title: "🔥 Search Sprint",
+    {
+        title: "🔥 Search Sprint",
 
-    description:
-        "Easy & fast to build excitement.",
+        description: "Easy & fast to build excitement.",
 
-    time: 30,
+        time: 30,
 
-    questions: [
+        questions: [
 
-        {
-            type: "text",
+            {
+                type: "text",
 
-            question:
-                "Which country's flag was completely green with no other colour?",
+                question: "Which country's flag was completely green with no other colour?",
 
-            answer:
-                "Libya (1977–2011 flag)"
-        },
+                answer: "Libya (1977–2011 flag)"
+            },
 
-        {
-            type: "text",
+            {
+                type: "text",
 
-            question:
-                "What is the only English word ending with 'mt'?",
+                question: "What is the only English word ending with 'mt'?",
 
-            answer:
-                "Dreamt"
-        },
+                answer: "Dreamt"
+            },
 
-        {
-            type: "text",
+            {
+                type: "text",
 
-            question:
-                "Which country has the most time zones in the world?",
+                question: "Which country has the most time zones in the world?",
 
-            answer:
-                "France"
-        },
+                answer: "France"
+            },
 
-        {
-            type: "text",
+            {
+                type: "text",
 
-            question:
-                "Which company was originally called 'BackRub'?",
+                question: "Which company was originally called 'BackRub'?",
 
-            answer:
-                "Google"
-        },
+                answer: "Google"
+            },
 
-        {
-            type: "text",
+            {
+                type: "text",
 
-            question:
-                "Which Indian city is geographically closest to the equator?",
+                question: "Which Indian city is geographically closest to the equator?",
 
-            answer:
-                "Thiruvananthapuram"
-        }
+                answer: "Thiruvananthapuram"
+            }
 
-    ]
-},
+        ]
+    },
 
-/* ==========================================================
-   ROUND 2
-========================================================== */
+    /* ==========================================================
+       ROUND 2
+    ========================================================== */
 
-{
-    title: "🎨 Logo Challenge",
+    {
+        title: "🎨 Logo Challenge",
 
-    description:
-        "Recognize the Internet",
+        description: "Recognize the Internet",
 
-    time: 30,
+        time: 30,
 
-    questions: [
+        questions: [
 
-        {
-            type: "text",
+            {
+                type: "image",
+                question: "This company's logo has a hidden arrow between two letters. Identify the company.",
+                image: "assets/images/logos/fedex.png",
+                answer: "FedEx"
+            },
 
-            question:
-                "This company's logo has a hidden arrow between two letters. Identify the company.",
+            {
+                type: "image",
+                question: "This company's logo contains a hidden bear representing the city where it was founded. Identify the company.",
+                image: "assets/images/logos/toblerone.jpg",
+                answer: "Toblerone (BERN, Switzerland)"
+            },
 
-            answer:
-                "FedEx"
-        },
+            {
+                type: "image",
+                question: "Which food delivery app started as Foodiebay?",
+                image: "assets/images/logos/zomato.png",
+                answer: "Zomato"
+            },
 
-        {
-            type: "text",
+            {
+                type: "image",
+                question: "Which company's logo was intentionally designed to resemble a smiling face?",
+                image: "assets/images/logos/lg.png",
+                answer: "LG"
+            },
 
-            question:
-                "This company's logo contains a hidden bear representing the city where it was founded. Identify the company.",
+            {
+                type: "image",
+                question: "Which video platform once used the slogan 'Broadcast Yourself'?",
+                image: "assets/images/logos/youtube.jpg",
+                answer: "YouTube"
+            }
 
-            answer:
-                "Toblerone"
-        },
+        ]
+    },
 
-        {
-            type: "text",
+    /* ==========================================================
+       ROUND 3
+    ========================================================== */
 
-            question:
-                "Which food delivery app started as Foodiebay?",
+    {
+        title: "🇮🇳 India Internet Detective",
 
-            answer:
-                "Zomato"
-        },
+        description: "More engaging & slightly challenging.",
 
-        {
-            type: "text",
+        time: 30,
 
-            question:
-                "Which company's logo was intentionally designed to resemble a smiling face?",
+        questions: [
 
-            answer:
-                "LG"
-        },
+            {
+                type: "text",
 
-        {
-            type: "text",
+                question: "Which Indian monument appears on the ₹20 note?",
 
-            question:
-                "Which video platform once used the slogan 'Broadcast Yourself'?",
+                answer: "Ellora Caves"
+            },
 
-            answer:
-                "YouTube"
-        }
+            {
+                type: "text",
 
-    ]
-},
+                question: "Which Indian startup created the UPI app PhonePe?",
 
-/* ==========================================================
-   ROUND 3
-========================================================== */
+                answer: "Flipkart"
+            },
 
-{
-    title: "🇮🇳 India Internet Detective",
+            {
+                type: "text",
 
-    description:
-        "More engaging & slightly challenging.",
+                question: "Which Indian railway station has the longest name?",
 
-    time: 30,
+                answer: "Venkatanarasimharajuvaripeta"
+            },
 
-    questions: [
+            {
+                type: "text",
 
-        {
-            type: "text",
+                question: "Find the first Indian movie nominated for the Oscar for Best Foreign Language Film.",
 
-            question:
-                "Which Indian monument appears on the ₹20 note?",
+                answer: "Mother India"
+            },
 
-            answer:
-                "Ellora Caves"
-        },
+            {
+                type: "text",
 
-        {
-            type: "text",
+                question: "Which Indian company was the first to cross a $100 billion market capitalization?",
 
-            question:
-                "Which Indian startup created the UPI app PhonePe?",
+                answer: "Reliance Industries"
+            },
 
-            answer:
-                "Flipkart"
-        },
+            {
+                type: "text",
 
-        {
-            type: "text",
+                question: "Which Indian city was the first to get an app-based taxi service in India?",
 
-            question:
-                "Which Indian railway station has the longest name?",
+                answer: "Bengaluru"
+            }
 
-            answer:
-                "Venkatanarasimharajuvaripeta"
-        },
+        ]
+    },
 
-        {
-            type: "text",
+    /* ==========================================================
+       ROUND 4
+    ========================================================== */
 
-            question:
-                "Find the first Indian movie nominated for the Oscar for Best Foreign Language Film.",
+    {
+        title: "😂 Chaos Round",
 
-            answer:
-                "Mother India"
-        },
+        description: "Search. Spot. Solve.",
 
-        {
-            type: "text",
+        time: 15,
 
-            question:
-                "Which Indian company was the first to cross a $100 billion market capitalization?",
+        questions: [
 
-            answer:
-                "Reliance Industries"
-        },
+            {
+                type: "chaos",
 
-        {
-            type: "text",
+                question: "Find the oldest YouTube video you can locate.",
 
-            question:
-                "Which Indian city was the first to get an app-based taxi service in India?",
+                answer: "Me at the zoo"
+            },
 
-            answer:
-                "Bengaluru"
-        }
+            {
+                type: "chaos",
 
-    ]
-},
+                question: "Which company owns this domain? \"bit.ly\" ",
 
-/* ==========================================================
-   ROUND 4
-========================================================== */
+                answer: "Spectrum Equity"
+            },
 
-{
-    title: "😂 Chaos Round",
+            {
+                type: "chaos-image",
+                question: "Guess the Favicon",
+                image: "assets/images/logos/steam.jpg",
+                answer: "Steam"
+            },
 
-    description:
-        "Host judged • Creativity wins!",
+            {
+                type: "chaos-image",
+                question: "Guess the Favicon",
+                image: "assets/images/logos/gitlab.png",
+                answer: "GitLab"
+            },
 
-    time: 45,
+            {
+                type: "chaos-image",
+                question: "Guess the Favicon",
+                image: "assets/images/logos/hike.png",
+                answer: "Hike Messenger"
+            }
 
-    questions: [
 
-        {
-            type: "chaos",
-
-            question:
-                "Find the weirdest product currently available on Amazon India. Post the link in chat.",
-
-            answer:
-                "🎯 Host decides the funniest product."
-        },
-
-        {
-            type: "chaos",
-
-            question:
-                "Find a Google Maps review that is unintentionally hilarious.",
-
-            answer:
-                "🎯 Host decides the winner."
-        },
-
-        {
-            type: "chaos",
-
-            question:
-                "Find the strangest Wikipedia page you can discover in 2 minutes.",
-
-            answer:
-                "Examples: Banana Equivalent Dose, Dancing Plague, List of Unusual Deaths."
-        },
-
-        {
-            type: "chaos",
-
-            question:
-                "Find the oldest YouTube video you can locate.",
-
-            answer:
-                "Me at the zoo"
-        },
-
-        {
-            type: "chaos",
-
-            question:
-                "Find the funniest typo on an online menu or product page.",
-
-            answer:
-                "Community voting decides."
-        },
-
-        {
-            type: "chaos",
-
-            question:
-                "Translate an English sentence into 5 random languages and back to English. Funniest final sentence wins.",
-
-            answer:
-                "🎯 Host decides the funniest translation."
-        },
-
-        {
-            type: "chaos",
-
-            question:
-                "Invent the dumbest startup idea OR create the funniest fake Google search history for an uncle who just discovered the Internet.",
-
-            answer:
-                "🎯 Host chooses the winner."
-        }
-
-    ]
-}
+        ]
+    }
 
 ];
